@@ -4,117 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAZ Global Tech Solutions</title>
-<meta name="claude:search" content="A one-page company website for a small Malaysian technology startup that builds websites and tech solutions for businesses. It has a hero with a flat illustration of a business website on a laptop, a services section, how the work runs, an about section with the founder, and contact details. Deep teal and white with a warm orange accent, Space Grotesk headings.">
+<meta name="claude:search" content="A one-page company website for a small Malaysian technology startup that builds websites and tech solutions for businesses. Dark, premium product-site look: near-black background, large silver serif headlines, a floating stack of lit dark 3D slabs in the hero, and sections for services, how the work runs, about the founder and contact.">
 <meta name="description" content="MAZ Global Tech Solutions builds websites and technology solutions for businesses. Based in Kedah and Selangor, Malaysia.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MAZ Global Tech Solutions">
 <meta property="og:description" content="Websites and technology solutions for businesses. Based in Kedah and Selangor, Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE confident and plain, a small tech studio talking to business owners
-   IDEA a shopfront: the business's own website glowing on a laptop, ready to open
-   PICTURE flat layered scene: laptop showing a shop website, a phone and a sales card beside it
-   COLOUR deep teal fields #0b5d63, mist #e9f4f2, white, one warm orange accent #f08a3c
-   TYPE Space Grotesk 700 for headings, Inter for text
-   LAYOUT teal hero full bleed with picture; white and mist bands; teal contact band and footer */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1415);--ink:light-dark(#10201f,#e6f0ee);--soft:light-dark(#4f6261,#a3b6b4);
---teal:#0b5d63;--teal-d:#084449;--mist:light-dark(#e9f4f2,#122224);--card:light-dark(#ffffff,#162a2c);
---line:light-dark(#d5e6e3,#24393b);--acc:#f08a3c;--acc-d:#d9742a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE quiet and premium, a serious tech studio that lets the work speak
+   IDEA a black product stage: one sculpted object lit from above, big serif words beside it
+   PICTURE three dark isometric slabs (website, system, data) stacked and floating, lit edges, a perforated top
+   COLOUR near-black #050505 to #0e0e0e, white and silver text, one cool light; same dark in both themes
+   TYPE Instrument Serif for headings with a silver fade, Inter for text
+   LAYOUT slim header, hero words left and object right, dark bands split by hairlines, centred call to action */
+:root{color-scheme:dark;--bg:#050505;--bg2:#0b0b0b;--card:#0e0e0e;--ink:#f2f2f2;--soft:#a1a1a6;--dim:#6e6e73;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
-h1{font-size:clamp(36px,5.2vw,58px)}
-h2{font-size:clamp(30px,3.8vw,44px)}
-h3{font-size:20px;line-height:1.25}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2{background:linear-gradient(180deg,#ffffff 30%,#9a9a9f);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(48px,7.4vw,96px)}
+h2{font-size:clamp(38px,5vw,64px)}
+h3{font-size:26px;line-height:1.15;color:#fff}
 p{margin:0 0 1em}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
-.band{padding-block:clamp(60px,8vw,104px)}
-.mist{background:var(--mist)}
+.band{padding-block:clamp(72px,9vw,128px);border-top:1px solid var(--line)}
 .soft{color:var(--soft)}
-.intro{max-width:36em;font-size:17px;color:var(--soft);margin-top:16px}
-header{position:sticky;top:0;z-index:10;background:var(--teal);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.intro{max-width:36em;font-size:18px;color:var(--soft);margin-top:18px}
+header{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:8px 20px;min-height:68px;flex-wrap:wrap;padding-block:8px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font:700 19px "Space Grotesk",sans-serif}
-.brand small{display:block;font:500 12px Inter,sans-serif;opacity:.8;letter-spacing:0}
-.logo{flex:none;width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font:600 17px Inter,sans-serif;letter-spacing:-.01em}
+.brand small{font-weight:400;color:var(--soft)}
+.logo{flex:none;width:32px;height:32px;border-radius:9px;background:linear-gradient(160deg,#2b2b2e,#0d0d0e);border:1px solid var(--line2);display:grid;place-items:center}
 nav{display:flex;flex-wrap:wrap;gap:2px}
-nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;opacity:.92}
-nav a:hover{background:rgba(255,255,255,.1);opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;white-space:nowrap}
-.btn.acc{background:var(--acc);color:#1d1006}
-.btn.acc:hover{background:var(--acc-d)}
-.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
-.btn.ghost:hover{background:rgba(255,255,255,.1)}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.hero{background:var(--teal);color:#fff}
-.hero h1{color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(48px,7vw,88px)}
-.hero .lead{font-size:18px;opacity:.9;max-width:32em;margin:20px 0 28px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.place{display:flex;gap:8px;align-items:center;margin-top:28px;font-size:14px;opacity:.85}
-.art svg{display:block;width:100%;height:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:40px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
-.svc .ic{color:light-dark(#0b5d63,#6cc7cc);width:48px;height:48px;border-radius:12px;background:var(--mist);display:grid;place-items:center;margin-bottom:18px}
-.mist .svc .ic{background:light-dark(#e9f4f2,#0b1415)}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--soft)}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn.acc{background:linear-gradient(180deg,#2a2a2d,#161618);border-color:var(--line2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.acc:hover{background:linear-gradient(180deg,#333337,#1c1c1f);border-color:rgba(255,255,255,.28)}
+.btn.ghost{color:var(--soft)}
+.btn.ghost:hover{color:#fff}
+header .btn{min-height:40px;padding:0 16px;font-size:14px}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero{position:relative;background:radial-gradient(70% 60% at 75% 35%,#1c1c1f 0%,transparent 70%),radial-gradient(40% 30% at 20% 100%,#111 0%,transparent 70%),var(--bg);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(86vh,780px);padding-block:clamp(48px,7vw,96px)}
+.hero .lead{font-size:19px;color:var(--soft);max-width:30em;margin:26px 0 34px}
+.ctas{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+.place{display:flex;gap:8px;align-items:center;margin-top:36px;font-size:14px;color:var(--dim)}
+.art svg{display:block;width:100%;height:auto;max-width:560px;margin-inline:auto;overflow:visible}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;margin-top:48px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.svc{background:var(--bg);padding:32px 28px;transition:background .25s}
+.svc:hover{background:#0c0c0d}
+.svc .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(160deg,#232326,#0e0e0f);border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:22px;color:#e6e6e6}
 .svc p{color:var(--soft);margin:10px 0 0;font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:40px;list-style:none;padding:0}
-.steps li{border-top:2px solid var(--teal);padding-top:16px}
-:root[data-theme=dark] .steps li{border-color:#3fa3a9}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li{border-color:#3fa3a9}}
-.steps b{display:block;font:700 19px "Space Grotesk",sans-serif;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px;margin-top:48px;list-style:none;padding:0}
+.steps li{border-top:1px solid var(--line2);padding-top:20px}
+.steps b{display:block;font:400 26px/1.15 "Instrument Serif",Georgia,serif;color:#fff;margin-bottom:8px}
 .steps p{color:var(--soft);font-size:15px;margin:0}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start}
-.founder{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:8px}
-.mono{flex:none;width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.founder{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:10px}
+.mono{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#2b2b2e,#0d0d0e);border:1px solid var(--line2);display:grid;place-items:center;font:400 26px "Instrument Serif",Georgia,serif}
+.founder strong{color:#fff}
 .founder p{margin:2px 0 0;color:var(--soft);font-size:15px}
-.founder a{font-weight:600;color:var(--teal)}
-:root[data-theme=dark] .founder a{color:#6cc7cc}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .founder a{color:#6cc7cc}}
-.facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
-.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.facts span{color:var(--soft)}
-.facts strong{font-weight:600;text-align:right}
-.contact{background:var(--teal);color:#fff}
-.contact h2{color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
-.contact p{opacity:.9;font-size:17px;max-width:32em}
-.cbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:26px}
-.cbox .row{display:flex;gap:14px;align-items:flex-start;padding:10px 0}
-.cbox .row svg{flex:none;margin-top:2px}
-.cbox small{display:block;opacity:.75;font-size:13px}
-.cbox a,.cbox span.v{font-weight:600;overflow-wrap:anywhere;text-decoration:none}
-.cbox a:hover{text-decoration:underline}
-.cbox .btn{margin-top:14px;width:100%}
-footer{background:var(--teal-d);color:#d3e7e5;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:22px}
-footer a{color:#fff}
-.float{animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
-@media (max-width:860px){.hero .wrap,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){nav{width:100%;justify-content:space-between}nav a{padding:10px 6px;font-size:14px}.brand small{display:none}.ctas .btn{flex:1 1 auto}}
+.founder a{color:#fff;text-underline-offset:3px}
+.facts{list-style:none;padding:0;margin:20px 0 0}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.facts span{color:var(--dim)}
+.facts strong{font-weight:500;text-align:right}
+.contact{text-align:center;background:radial-gradient(50% 70% at 50% 100%,#1a1a1c 0%,transparent 70%),var(--bg)}
+.contact .wrap{display:grid;justify-items:center;gap:8px}
+.contact p{color:var(--soft);font-size:18px;max-width:34em;margin:18px auto 30px}
+.cbox{display:grid;gap:14px;justify-items:center}
+.cbox .mail{font-size:15px;color:var(--soft)}
+.cbox .mail a{color:#fff;font-weight:500;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:26px}
+footer a{color:var(--soft)}
+.s1{animation:f1 7s ease-in-out infinite}.s3{animation:f3 7s ease-in-out infinite}
+@keyframes f1{50%{transform:translateY(-10px)}}@keyframes f3{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.s1,.s3{animation:none}html{scroll-behavior:auto}}
+@media (max-width:860px){.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0}.art{order:-1;max-width:420px;margin-inline:auto;width:100%}}
+@media (max-width:600px){nav{display:none}.brand small{display:none}.ctas .btn.acc{flex:1 1 auto}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="MAZ Global Tech Solutions, home">
-      <span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 21V5l6.5 8L16 5v16" fill="none" stroke="#0b5d63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="21" cy="19" r="3" fill="#f08a3c"/></svg></span>
-      <span>MAZ Global Tech<small>Solutions</small></span>
+      <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 26 26"><path d="M3 21V5l7 8.5L17 5v16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="19.5" r="2.3" fill="#9a9a9f"/></svg></span>
+      <span>MAZ Global Tech <small>Solutions</small></span>
     </a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
       <a href="#how">How we work</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
     </nav>
+    <a class="btn acc" href="#contact">Contact us</a>
   </div>
 </header>
 
@@ -122,65 +110,15 @@ footer a{color:#fff}
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Websites and technology that help your business grow</h1>
+      <h1>Technology built for your business</h1>
       <p class="lead">MAZ Global Tech Solutions builds websites and practical tech solutions for businesses in Malaysia, from a first online presence to the systems that keep your work running.</p>
       <div class="ctas">
         <a class="btn acc" href="#contact">Start a project</a>
-        <a class="btn ghost" href="#services">See our services</a>
+        <a class="btn ghost" href="#services">See our services <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="place"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z" fill="#f08a3c"/><circle cx="12" cy="10" r="2.6" fill="#0b5d63"/></svg>Based in Kedah and Selangor, Malaysia</div>
+      <div class="place"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>Kedah and Selangor, Malaysia</div>
     </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 560 420">
-        <defs>
-          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef6f5"/></linearGradient>
-          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7c83"/><stop offset="1" stop-color="#0b5d63"/></linearGradient>
-        </defs>
-        <ellipse cx="280" cy="392" rx="250" ry="18" fill="#084449"/>
-        <circle cx="430" cy="90" r="70" fill="url(#glow)"/>
-        <!-- laptop -->
-        <rect x="70" y="60" width="380" height="250" rx="16" fill="#132b2d"/>
-        <rect x="84" y="74" width="352" height="222" rx="6" fill="url(#scr)"/>
-        <rect x="84" y="74" width="352" height="24" rx="6" fill="#d9ebe8"/>
-        <circle cx="98" cy="86" r="4" fill="#f08a3c"/><circle cx="111" cy="86" r="4" fill="#9cc9c5"/><circle cx="124" cy="86" r="4" fill="#9cc9c5"/>
-        <rect x="150" y="80" width="150" height="12" rx="6" fill="#fff"/>
-        <rect x="100" y="112" width="70" height="10" rx="5" fill="#0b5d63"/>
-        <rect x="330" y="112" width="90" height="10" rx="5" fill="#c9e1de"/>
-        <rect x="100" y="138" width="170" height="16" rx="4" fill="#10201f"/>
-        <rect x="100" y="162" width="140" height="16" rx="4" fill="#10201f"/>
-        <rect x="100" y="190" width="160" height="8" rx="4" fill="#9db3b1"/>
-        <rect x="100" y="204" width="130" height="8" rx="4" fill="#9db3b1"/>
-        <rect x="100" y="226" width="86" height="26" rx="7" fill="#f08a3c"/>
-        <rect x="290" y="134" width="130" height="122" rx="10" fill="#0b5d63"/>
-        <path d="M290 222l34-30 26 22 22-18 48 40v10a10 10 0 0 1-10 10H300a10 10 0 0 1-10-10z" fill="#1b7c83"/>
-        <circle cx="388" cy="162" r="12" fill="#f08a3c"/>
-        <rect x="100" y="268" width="96" height="16" rx="4" fill="#e0eeec"/><rect x="206" y="268" width="96" height="16" rx="4" fill="#e0eeec"/><rect x="312" y="268" width="108" height="16" rx="4" fill="#e0eeec"/>
-        <path d="M30 312h460l-24 36H54z" fill="#c9dedb"/>
-        <path d="M30 312h460v6H30z" fill="#ffffff"/>
-        <rect x="226" y="318" width="68" height="6" rx="3" fill="#9db3b1"/>
-        <!-- phone -->
-        <g class="float">
-          <rect x="430" y="170" width="98" height="186" rx="16" fill="#10201f"/>
-          <rect x="438" y="184" width="82" height="158" rx="6" fill="#ffffff"/>
-          <rect x="446" y="194" width="40" height="8" rx="4" fill="#0b5d63"/>
-          <rect x="446" y="212" width="66" height="44" rx="6" fill="#1b7c83"/>
-          <rect x="446" y="264" width="60" height="7" rx="3.5" fill="#10201f"/>
-          <rect x="446" y="277" width="48" height="6" rx="3" fill="#9db3b1"/>
-          <rect x="446" y="300" width="66" height="22" rx="6" fill="#f08a3c"/>
-        </g>
-        <!-- chart card -->
-        <g class="float" style="animation-delay:-3s">
-          <rect x="16" y="150" width="128" height="104" rx="14" fill="#ffffff"/>
-          <rect x="16" y="150" width="128" height="104" rx="14" fill="none" stroke="#d5e6e3"/>
-          <rect x="30" y="164" width="56" height="8" rx="4" fill="#4f6261"/>
-          <rect x="34" y="214" width="14" height="24" rx="3" fill="#c9e1de"/>
-          <rect x="56" y="202" width="14" height="36" rx="3" fill="#9cc9c5"/>
-          <rect x="78" y="192" width="14" height="46" rx="3" fill="#1b7c83"/>
-          <rect x="100" y="180" width="14" height="58" rx="3" fill="#0b5d63"/>
-          <circle cx="124" cy="174" r="6" fill="#f08a3c"/>
-        </g>
-      </svg>
-    </div>
+    <div class="art" aria-hidden="true"><svg id="slabs" viewBox="0 0 560 540"></svg></div>
   </div>
 </section>
 
@@ -192,7 +130,7 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="band mist" id="how">
+<section class="band" id="how">
   <div class="wrap">
     <h2>How we work</h2>
     <p class="intro">A simple process, with you in the loop at every step.</p>
@@ -230,20 +168,11 @@ footer a{color:#fff}
 
 <section class="band contact" id="contact">
   <div class="wrap">
-    <div>
-      <h2>Let's build something for your business</h2>
-      <p style="margin-top:16px">Tell us what you have in mind, whether it is a new website or a system to make your work easier. We will get back to you to talk it through.</p>
-    </div>
+    <h2>Let's build something for your business</h2>
+    <p>Tell us what you have in mind, whether it is a new website or a system to make your work easier. We will get back to you to talk it through.</p>
     <div class="cbox">
-      <div class="row">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#f08a3c" stroke-width="2"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="#f08a3c" stroke-width="2"/></svg>
-        <div><small>Email</small><a href="mailto:zuhairglobaltech@gmail.com">zuhairglobaltech@gmail.com</a></div>
-      </div>
-      <div class="row">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z" fill="none" stroke="#f08a3c" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="#f08a3c"/></svg>
-        <div><small>Based in</small><span class="v">Kedah and Selangor, Malaysia</span></div>
-      </div>
       <a class="btn acc" href="mailto:zuhairglobaltech@gmail.com?subject=Project%20enquiry">Email us about a project</a>
+      <span class="mail">or write to <a href="mailto:zuhairglobaltech@gmail.com">zuhairglobaltech@gmail.com</a></span>
     </div>
   </div>
 </section>
@@ -264,7 +193,34 @@ const svcs=[
   ['Business systems','Custom tools for stock, records, staff or customers, built around how your business already works.','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],
   ['Data and dashboards','Turn your sales and business data into clear reports and dashboards that help you decide.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']
 ];
-document.getElementById('svcs').innerHTML=svcs.map(([t,d,i])=>`<article class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg></div><h3>${t}</h3><p>${d}</p></article>`).join('');
+document.getElementById('svcs').innerHTML=svcs.map(([t,d,i])=>`<article class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg></div><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const S=document.getElementById('slabs');
+const cx=280,w=200,h=112,t=34;
+const slab=(cy,cls,top,dots,mark)=>{
+  const T=`${cx},${cy-h} ${cx+w},${cy} ${cx},${cy+h} ${cx-w},${cy}`;
+  const L=`${cx-w},${cy} ${cx},${cy+h} ${cx},${cy+h+t} ${cx-w},${cy+t}`;
+  const R=`${cx},${cy+h} ${cx+w},${cy} ${cx+w},${cy+t} ${cx},${cy+h+t}`;
+  const m=`matrix(${w},${h},${-w},${h},${cx},${cy-h})`;
+  return `<g class="${cls}"><polygon points="${L}" fill="url(#gl)"/><polygon points="${R}" fill="url(#gr)"/>
+  <polygon points="${T}" fill="url(#${top})"/>${dots?`<polygon points="${T}" fill="url(#dots)" opacity=".55"/>`:''}
+  <polygon points="${T}" fill="url(#sheen)"/>
+  ${mark?`<g transform="${m}"><path d="M.34 .72V.3L.5 .5L.66 .3v.42" fill="none" stroke="#d8d8dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".85"/></g>`:''}
+  <polyline points="${cx-w},${cy} ${cx},${cy-h} ${cx+w},${cy}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
+  <polyline points="${cx-w},${cy} ${cx},${cy+h} ${cx+w},${cy}" fill="none" stroke="rgba(255,255,255,.1)"/>
+  <line x1="${cx}" y1="${cy+h}" x2="${cx}" y2="${cy+h+t}" stroke="rgba(255,255,255,.14)"/></g>`;
+};
+S.innerHTML=`<defs>
+<linearGradient id="ta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3e"/><stop offset=".55" stop-color="#18181a"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+<linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2d"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#151517"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d1d20"/><stop offset="1" stop-color="#2c2c30"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".09"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#000"/><circle cx="2.6" cy="2.6" r=".6" fill="#555"/></pattern>
+<radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="${cx}" cy="500" rx="250" ry="34" fill="url(#floor)"/>
+${slab(380,'s3','tb',false,false)}${slab(265,'',  'tb',true,false)}${slab(150,'s1','ta',false,true)}`;
 const y=new Date().getFullYear();if(y>2026)document.getElementById('yr').textContent='2026 to '+y;
 }
 </script>
