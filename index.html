@@ -152,6 +152,43 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .totop{position:fixed;right:max(2vw,16px);bottom:max(2vw,16px);z-index:20;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#2a2a2d,#161618);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{border-color:rgba(255,255,255,.3)}
+/* animations */
+.hero::before{content:"";position:absolute;inset:-30%;background:radial-gradient(22% 26% at 50% 50%,rgba(255,255,255,.07),transparent 70%);animation:glow 16s ease-in-out infinite alternate;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+@keyframes glow{0%{transform:translate(18%,-8%)}50%{transform:translate(-14%,6%)}100%{transform:translate(10%,14%)}}
+.hero h1,.hero .lead,.hero .ctas,.hero .place{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-name:riseblur}.hero .lead{animation-delay:.15s}.hero .ctas{animation-delay:.3s}.hero .place{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes riseblur{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+.drop{animation:drop 1.2s cubic-bezier(.2,.8,.2,1) both}
+.drop.d1{animation-delay:.15s}.drop.d2{animation-delay:.35s}.drop.d3{animation-delay:.55s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+.px{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.btn.acc{position:relative;overflow:hidden}
+.btn.acc::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn.acc:hover::after{left:130%}
+.svc{position:relative;isolation:isolate}
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.08),transparent 60%);opacity:0;transition:opacity .3s}
+.svc:hover::before{opacity:1}
+.svc .ic{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.svc:hover .ic{transform:translateY(-4px) scale(1.06);border-color:rgba(255,255,255,.35)}
+.proj,.wy .wic,.tl .circ{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.js .proj.rv{transition:opacity .8s ease,transform .8s ease}
+.js .proj.rv.in:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.wy:hover .wic,.tl li:hover .circ{transform:scale(1.08)}
+.js .tl .bar{background:transparent;position:relative}
+.js .tl .bar::before{content:"";position:absolute;inset:0;background:inherit;transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
+.js .tl li:nth-child(1) .bar::before{background:#1c1c1f;border-radius:7px 0 0 7px}.js .tl li:nth-child(2) .bar::before{background:#26262a}.js .tl li:nth-child(3) .bar::before{background:#303035}.js .tl li:nth-child(4) .bar::before{background:#3d3d42;border-radius:0 7px 7px 0}
+.js .tl .bar i{position:relative;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.js .tl.go .bar::before{transform:none}.js .tl.go .bar i{transform:none}
+.js .tl li:nth-child(2) .bar::before{transition-delay:.5s}.js .tl li:nth-child(3) .bar::before{transition-delay:1s}.js .tl li:nth-child(4) .bar::before{transition-delay:1.5s}
+.js .tl li:nth-child(1) .bar i{transition-delay:.4s}.js .tl li:nth-child(2) .bar i{transition-delay:.9s}.js .tl li:nth-child(3) .bar i{transition-delay:1.4s}.js .tl li:nth-child(4) .bar i{transition-delay:1.9s}
+.tl .bar i{animation:pulse 3s ease-in-out 2.5s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,255,255,.06),0 0 26px rgba(255,255,255,.5)}}
+.spin{transform-box:view-box;transform-origin:50% 50%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal{transition:transform .6s}.seal:hover{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero h1,.hero .lead,.hero .ctas,.hero .place,.drop,.spin,.tl .bar i{animation:none!important}.px,.btn.acc::after{transition:none}.js .tl .bar::before,.js .tl .bar i{transform:none;transition:none}}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:26px}
 footer a{color:var(--soft)}
@@ -314,7 +351,7 @@ footer a{color:var(--soft)}
     <div class="seal"><svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9a9a9f"/></linearGradient><path id="cr" d="M50 50m-38.5 0a38.5 38.5 0 1 1 77 0a38.5 38.5 0 1 1-77 0"/></defs>
 <circle cx="50" cy="50" r="47" fill="none" stroke="url(#cg)" stroke-width="2"/>
 <circle cx="50" cy="50" r="31" fill="none" stroke="url(#cg)" stroke-width="1.5"/>
-<text font-family="Inter,Arial,Helvetica,sans-serif" font-size="7.6" font-weight="600" fill="#ffffff" letter-spacing="1.75"><textPath href="#cr">GLOBAL TECH SOLUTIONS · EST. 2026 ·</textPath></text>
+<text class="spin" font-family="Inter,Arial,Helvetica,sans-serif" font-size="7.6" font-weight="600" fill="#ffffff" letter-spacing="1.75"><textPath href="#cr">GLOBAL TECH SOLUTIONS · EST. 2026 ·</textPath></text>
 <g fill="none" stroke="#55555a" stroke-width="1.4"><ellipse cx="50" cy="50" rx="13" ry="31"/><path d="M50 19v62M22.5 36h55M22.5 64h55"/></g>
 <rect x="16" y="41" width="68" height="18" rx="3" fill="#050505" stroke="url(#cg)" stroke-width="1.5"/>
 <text x="50" y="55.2" text-anchor="middle" font-family="Instrument Serif,Georgia,'Times New Roman',serif" font-size="15.5" fill="#ffffff" letter-spacing="1">M.A.Z</text>
@@ -406,10 +443,20 @@ S.innerHTML=`<defs>
 <radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 </defs>
 <ellipse cx="${cx}" cy="500" rx="250" ry="34" fill="url(#floor)"/>
-${slab(380,'s3','tb',false,false)}${slab(265,'',  'tb',true,false)}${slab(150,'s1','ta',false,true)}`;
+<g class="px" data-d="6"><g class="drop d1">${slab(380,'s3','tb',false,false)}</g></g><g class="px" data-d="12"><g class="drop d2">${slab(265,'',  'tb',true,false)}</g></g><g class="px" data-d="20"><g class="drop d3">${slab(150,'s1','ta',false,true)}</g></g>`;
 
 const rvEls=[...document.querySelectorAll('.band h2,.band .intro,.svc,.tl li,.proj,.wy,.faq details,.founder,.facts li,.cform')];rvEls.forEach(e=>e.classList.add('rv'));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});rvEls.forEach(e=>io.observe(e))}else rvEls.forEach(e=>e.classList.add('in'));
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const hero=document.querySelector('.hero'),pxs=[...document.querySelectorAll('.px')];
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pxs.forEach(g=>{const d=+g.dataset.d;g.style.transform=`translate(${x*d}px,${y*d}px)`})});
+ hero.addEventListener('pointerleave',()=>pxs.forEach(g=>g.style.transform=''));
+ document.getElementById('svcs').addEventListener('pointermove',e=>{const c=e.target.closest('.svc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
+}
+const tlEl=document.querySelector('.tl');
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){tlEl.classList.add('go');io2.disconnect()}}),{threshold:.35});io2.observe(tlEl)}else tlEl.classList.add('go');
+rvEls.forEach(e=>{const sib=[...e.parentElement.children].filter(x=>x.classList.contains('rv'));const k=sib.indexOf(e);if(k>0)e.style.transitionDelay=(Math.min(k,6)*90)+'ms'});
 const tt=document.getElementById('totop');const onS=()=>tt.classList.toggle('on',scrollY>700);addEventListener('scroll',onS,{passive:true});onS();
 const y=new Date().getFullYear();if(y>2026)document.getElementById('yr').textContent='2026 to '+y;
 }
