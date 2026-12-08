@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://akmalz07.github.io/maz-global-tech/sitemap.xml

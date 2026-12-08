@@ -5,10 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAZ Global Tech Solutions | Technology that moves you forward</title>
 <meta name="claude:search" content="A one-page company website for a small Malaysian technology startup offering websites, AI, data, design, video and security services. Dark, premium look with silver serif headlines, a floating stack of lit dark slabs, a services grid, a horizontal process timeline, project cards, an about section, and a contact form. Switches between English and Bahasa Melayu.">
-<meta name="description" content="MAZ Global Tech Solutions builds websites and technology solutions for businesses. Based in Kedah and Selangor, Malaysia.">
+<meta name="description" content="MAZ Global Tech Solutions: websites, graphic design, video, AI, data analytics, sentiment analysis and cybersecurity for businesses. Based in Kedah and Selangor, Malaysia.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MAZ Global Tech Solutions | Technology that moves you forward">
-<meta property="og:description" content="Websites and technology solutions for businesses. Based in Kedah and Selangor, Malaysia.">
+<meta property="og:description" content="Websites, design, video, AI, data and cybersecurity for businesses. Based in Kedah and Selangor, Malaysia.">
+<link rel="canonical" href="https://akmalz07.github.io/maz-global-tech/">
+<meta property="og:url" content="https://akmalz07.github.io/maz-global-tech/">
+<meta property="og:image" content="https://akmalz07.github.io/maz-global-tech/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="MAZ Global Tech Solutions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MAZ Global Tech Solutions", "alternateName": "M.A.Z", "url": "https://akmalz07.github.io/maz-global-tech/", "logo": "https://akmalz07.github.io/maz-global-tech/logo.png", "email": "zuhairglobaltech@gmail.com", "foundingDate": "2026-12", "slogan": "Technology that moves you forward", "founder": {"@type": "Person", "name": "Akmal Zuhair", "jobTitle": "Founder and CEO", "url": "https://akmalz07.github.io/akmal-portfolio/", "sameAs": ["https://www.linkedin.com/in/akmal-zuhair-336aa9241"]}, "address": {"@type": "PostalAddress", "addressRegion": "Kedah and Selangor", "addressCountry": "MY"}, "areaServed": "Malaysia"}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,6 +133,22 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .cform .err{color:#ff8a80;font-size:14px;margin:0;min-height:0}
 .cform .err:empty{display:none}
 @media (max-width:600px){.cform .two{grid-template-columns:minmax(0,1fr)}.cform .btn{justify-self:stretch}}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;margin-top:48px}
+.wic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#3a3a3f,#141416 70%);border:1px solid var(--line2);margin-bottom:18px}
+.wy h3{margin-bottom:8px}.wy p{color:var(--soft);font-size:15px;margin:0}
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+.faqw .intro a{color:#fff}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font:400 23px/1.25 "Instrument Serif",Georgia,serif;color:#fff;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 26px Inter,sans-serif;color:var(--soft);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.faq details p{color:var(--soft);margin:-6px 0 22px;max-width:40em}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media (max-width:860px){.faqw{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:26px}
 footer a{color:var(--soft)}
@@ -184,6 +209,18 @@ footer a{color:var(--soft)}
     <h2 data-ms="Apa yang kami buat">What we do</h2>
     <p class="intro" data-ms="Daripada laman web dan reka bentuk hingga AI dan data, kami membantu perniagaan pergi dalam talian dan bekerja dengan lebih bijak menggunakan teknologi, tanpa istilah yang mengelirukan.">From websites and design to AI and data, we help businesses get online and work smarter with technology, without the jargon.</p>
     <div class="grid" id="svcs"></div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2 data-ms="Kenapa pilih MAZ">Why choose MAZ</h2>
+    <div class="why">
+      <div class="wy"><span class="wic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><h3 data-ms="Satu rakan untuk semua">One partner for everything</h3><p data-ms="Laman web, reka bentuk, video, AI, data dan keselamatan di bawah satu bumbung, jadi anda hanya berurusan dengan satu pasukan.">Website, design, video, AI, data and security under one roof, so you deal with one team instead of five.</p></div>
+      <div class="wy"><span class="wic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3 data-ms="Tempatan dan mudah dihubungi">Local and easy to reach</h3><p data-ms="Berpangkalan di Kedah dan Selangor. Kami bercakap bahasa anda, Inggeris atau Bahasa Melayu, dan cepat membalas.">Based in Kedah and Selangor. We speak your language, English or Bahasa Melayu, and we reply quickly.</p></div>
+      <div class="wy"><span class="wic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><h3 data-ms="Jelas dan berpatutan">Clear and fair</h3><p data-ms="Anda menerima sebut harga dan jadual yang jelas sebelum kami mula, tanpa kos tersembunyi dan tanpa istilah teknikal yang mengelirukan.">You get a clear quote and timeline before we start, with no hidden costs and no confusing tech talk.</p></div>
+      <div class="wy"><span class="wic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/></svg></span><h3 data-ms="Dibina untuk berkembang bersama anda">Built to grow with you</h3><p data-ms="Kami membina dengan alat moden serta AI dan data, supaya laman web dan sistem anda boleh berkembang seiring perniagaan anda.">We build with modern tools, AI and data in mind, so your website and systems can grow as your business does.</p></div>
+    </div>
   </div>
 </section>
 
@@ -251,6 +288,23 @@ footer a{color:var(--soft)}
   </div>
 </section>
 
+<section class="band" id="faq">
+  <div class="wrap faqw">
+    <div>
+      <h2 data-ms="Soalan lazim">Questions</h2>
+      <p class="intro" data-ms="Ada soalan lain? &lt;a href=&quot;#contact&quot;&gt;Hubungi kami&lt;/a&gt;.">Something else on your mind? <a href="#contact">Get in touch</a>.</p>
+    </div>
+    <div class="faq">
+      <details><summary data-ms="Berapa lama untuk siapkan laman web?">How long does a website take?</summary><p data-ms="Bergantung pada saiznya. Laman web perniagaan yang ringkas lebih cepat berbanding sistem penuh. Kami beri jadual yang jelas sebelum mula dan sentiasa memaklumkan perkembangan.">It depends on the size. A simple business website is quicker than a full system or online platform. We give you a clear timeline before we start, and keep you updated along the way.</p></details>
+      <details><summary data-ms="Berapa kosnya?">How much does it cost?</summary><p data-ms="Setiap perniagaan berbeza, jadi kami beri sebut harga mengikut keperluan anda. Ceritakan projek anda dan kami akan hantar sebut harga yang jelas tanpa sebarang komitmen.">Every business is different, so we quote based on what you need. Tell us about your project and we will send you a clear, no-obligation quote.</p></details>
+      <details><summary data-ms="Adakah saya memiliki laman web saya?">Will I own my website?</summary><p data-ms="Ya. Laman web, kandungan dan domain anda adalah milik perniagaan anda. Kami serahkan semua yang anda perlukan apabila projek siap.">Yes. Your website, content and domain belong to your business. We hand over everything you need when the project is done.</p></details>
+      <details><summary data-ms="Adakah anda membantu selepas pelancaran?">Do you help after launch?</summary><p data-ms="Ya. Kami menawarkan hosting, penyelenggaraan dan sokongan, supaya laman anda kekal selamat dan terkini, dan anda sentiasa ada tempat untuk bertanya.">Yes. We offer hosting, maintenance and support, so your site stays secure and up to date, and you always have someone to call.</p></details>
+      <details><summary data-ms="Bolehkah anda bekerja dengan perniagaan kecil?">Can you work with small businesses?</summary><p data-ms="Sudah tentu. Kami bekerja dengan kedai kecil, syarikat permulaan dan syarikat yang sedang berkembang, serta mencadangkan penyelesaian yang sesuai dengan bajet anda.">Absolutely. We work with small shops, startups and growing companies, and suggest solutions that fit your budget.</p></details>
+      <details><summary data-ms="Adakah anda bekerja di luar Kedah dan Selangor?">Do you work outside Kedah and Selangor?</summary><p data-ms="Ya. Kebanyakan kerja kami boleh dibuat secara dalam talian, jadi kami boleh membantu perniagaan di seluruh Malaysia dan luar negara.">Yes. Most of our work can be done online, so we can help businesses anywhere in Malaysia and beyond.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="band contact" id="contact">
   <div class="wrap">
     <div class="seal"><svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9a9a9f"/></linearGradient><path id="cr" d="M50 50m-38.5 0a38.5 38.5 0 1 1 77 0a38.5 38.5 0 1 1-77 0"/></defs>
@@ -286,12 +340,13 @@ footer a{color:var(--soft)}
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> MAZ Global Tech Solutions · <span data-ms="Teknologi yang memacu anda ke hadapan">Technology that moves you forward</span></span>
-    <span><span data-ms="Diasaskan oleh">Founded by</span> <a href="https://akmalz07.github.io/akmal-portfolio/">Akmal Zuhair</a> · <a href="https://www.linkedin.com/in/akmal-zuhair-336aa9241">LinkedIn</a></span>
+    <span><span data-ms="Diasaskan oleh">Founded by</span> <a href="https://akmalz07.github.io/akmal-portfolio/">Akmal Zuhair</a> · <a href="https://www.linkedin.com/in/akmal-zuhair-336aa9241">LinkedIn</a> · <a href="privacy.html" data-ms="Privasi">Privacy</a></span>
   </div>
 </footer>
 
 <script>
 {
+document.documentElement.classList.add('js');
 const svcs=[
   ['Business websites','Modern, fast websites that work on phones and computers, so customers can find you and get in touch.','<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>','Laman web perniagaan','Laman web moden dan pantas yang berfungsi di telefon dan komputer, supaya pelanggan boleh mencari dan menghubungi anda.'],
   ['Sentiment analysis','Find out how customers really feel. We analyse reviews, comments and social media posts to show what people love and what needs fixing.','<path d="M4 5h16v11H9l-5 4z"/><path d="M9 11.5c1.6 1.6 4.4 1.6 6 0"/><circle cx="9.5" cy="8.8" r=".6" fill="currentColor"/><circle cx="14.5" cy="8.8" r=".6" fill="currentColor"/>','Analisis sentimen','Ketahui perasaan sebenar pelanggan. Kami menganalisis ulasan, komen dan hantaran media sosial untuk menunjukkan apa yang mereka suka dan apa yang perlu diperbaiki.'],
@@ -347,6 +402,9 @@ S.innerHTML=`<defs>
 </defs>
 <ellipse cx="${cx}" cy="500" rx="250" ry="34" fill="url(#floor)"/>
 ${slab(380,'s3','tb',false,false)}${slab(265,'',  'tb',true,false)}${slab(150,'s1','ta',false,true)}`;
+
+const rvEls=[...document.querySelectorAll('.band h2,.band .intro,.svc,.tl li,.proj,.wy,.faq details,.founder,.facts li,.cform')];rvEls.forEach(e=>e.classList.add('rv'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});rvEls.forEach(e=>io.observe(e))}else rvEls.forEach(e=>e.classList.add('in'));
 const y=new Date().getFullYear();if(y>2026)document.getElementById('yr').textContent='2026 to '+y;
 }
 </script>
