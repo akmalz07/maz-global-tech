@@ -189,6 +189,25 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .seal{transition:transform .6s}.seal:hover{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.hero::before,.hero h1,.hero .lead,.hero .ctas,.hero .place,.drop,.spin,.tl .bar i{animation:none!important}.px,.btn.acc::after{transition:none}.js .tl .bar::before,.js .tl .bar i{transform:none;transition:none}}
+.fb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:48px;align-items:start}
+.quotes{display:grid;gap:20px}
+.qt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin:0}
+.qt blockquote{margin:0;font:400 26px/1.3 "Instrument Serif",Georgia,serif;color:#fff}
+.qt .st{color:#fff;letter-spacing:3px;font-size:15px;margin-bottom:14px}
+.qt figcaption{margin-top:16px;color:var(--soft);font-size:15px}.qt figcaption b{color:#fff;font-weight:600}
+.empty{border:1px dashed var(--line2);border-radius:18px;padding:40px 32px;text-align:center;background:radial-gradient(60% 80% at 50% 0%,#141416,transparent 70%)}
+.empty .qm{font:400 96px/0.6 "Instrument Serif",Georgia,serif;color:#3a3a3e;display:block;margin-bottom:18px}
+.empty h3{margin-bottom:10px}.empty p{color:var(--soft);margin:0 auto 22px;max-width:28em}
+.fbform{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:16px}
+.fbform label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.fbform input:not([type=checkbox]),.fbform textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#0c0c0d;color:#fff;font:16px Inter,sans-serif}
+.fbform .ck{display:flex;gap:10px;align-items:center;cursor:pointer}.fbform .ck input{width:20px;height:20px;accent-color:#fff}
+.stars{display:flex;gap:4px}
+.stars button{width:44px;height:44px;border:0;background:none;color:#3a3a3e;font-size:28px;cursor:pointer;border-radius:8px;transition:color .2s,transform .2s}
+.stars button.on{color:#fff}.stars button:hover{transform:scale(1.15)}
+.fbform .err{color:#ff8a80;font-size:14px;margin:0}.fbform .err:empty{display:none}
+.fbform .btn{justify-self:start;cursor:pointer}
+@media (max-width:860px){.fb{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:26px}
 footer a{color:var(--soft)}
@@ -221,6 +240,7 @@ footer a{color:var(--soft)}
       <a href="#services" data-ms="Servis">Services</a>
       <a href="#how" data-ms="Cara kami">How we work</a>
       <a href="#work" data-ms="Projek">Work</a>
+      <a href="#feedback" data-ms="Ulasan">Reviews</a>
       <a href="#about" data-ms="Tentang">About</a>
       <a href="#faq" data-ms="Soalan">FAQ</a>
     </nav>
@@ -302,6 +322,25 @@ footer a{color:var(--soft)}
         <h3 data-ms="Laman web MAZ Global Tech">MAZ Global Tech website</h3>
         <p data-ms="Laman yang anda sedang lihat: reka bentuk gelap yang premium, logo dan dua bahasa, dibina dari awal.">The site you're on now: a dark, premium design, logo and two languages, built from scratch.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="feedback">
+  <div class="wrap">
+    <h2 data-ms="Maklum balas pelanggan">Client feedback</h2>
+    <p class="intro" data-ms="Kami baru bermula, dan setiap ulasan di sini datang daripada pelanggan sebenar. Pernah bekerja dengan kami? Kongsikan pengalaman anda.">We're just getting started, and every review here comes from a real client. Worked with us? We'd love to hear how it went.</p>
+    <div class="fb">
+      <div class="quotes" id="quotes"></div>
+      <form class="fbform" id="fbform" novalidate>
+        <h3 data-ms="Kongsi maklum balas anda">Share your feedback</h3>
+        <div class="stars" role="radiogroup" aria-label="Rating" id="stars"></div>
+        <label><span data-ms="Nama dan syarikat">Name and company</span><input id="fb-name" required></label>
+        <label><span data-ms="Maklum balas anda">Your feedback</span><textarea id="fb-msg" rows="4" required></textarea></label>
+        <label class="ck"><input type="checkbox" id="fb-ok"><span data-ms="MAZ boleh memaparkan ulasan ini di laman web">MAZ may show this review on the website</span></label>
+        <p class="err" id="fb-err" role="alert"></p>
+        <button class="btn acc" type="submit" data-ms="Hantar maklum balas">Send feedback</button>
+      </form>
     </div>
   </div>
 </section>
@@ -445,7 +484,7 @@ S.innerHTML=`<defs>
 <ellipse cx="${cx}" cy="500" rx="250" ry="34" fill="url(#floor)"/>
 <g class="px" data-d="6"><g class="drop d1">${slab(380,'s3','tb',false,false)}</g></g><g class="px" data-d="12"><g class="drop d2">${slab(265,'',  'tb',true,false)}</g></g><g class="px" data-d="20"><g class="drop d3">${slab(150,'s1','ta',false,true)}</g></g>`;
 
-const rvEls=[...document.querySelectorAll('.band h2,.band .intro,.svc,.tl li,.proj,.wy,.faq details,.founder,.facts li,.cform')];rvEls.forEach(e=>e.classList.add('rv'));
+const rvEls=[...document.querySelectorAll('.band h2,.band .intro,.svc,.tl li,.proj,.wy,.faq details,.founder,.facts li,.cform,.fbform,.quotes')];rvEls.forEach(e=>e.classList.add('rv'));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});rvEls.forEach(e=>io.observe(e))}else rvEls.forEach(e=>e.classList.add('in'));
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -454,6 +493,18 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  hero.addEventListener('pointerleave',()=>pxs.forEach(g=>g.style.transform=''));
  document.getElementById('svcs').addEventListener('pointermove',e=>{const c=e.target.closest('.svc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
 }
+
+// Real client reviews only. Add each as {name:'Name',role:'Company',stars:5,en:'...',ms:'...'}
+const reviews=[];
+let rating=5;const stEl=document.getElementById('stars');
+const drawStars=()=>{stEl.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===rating}" aria-label="${n} star${n>1?'s':''}" class="${n<=rating?'on':''}" data-n="${n}">★</button>`).join('')};
+stEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){rating=+b.dataset.n;drawStars()}});drawStars();
+const drawQuotes=()=>{const q=document.getElementById('quotes');q.innerHTML=reviews.length?reviews.map(r=>`<figure class="qt"><div class="st" aria-label="${r.stars} out of 5">${'★'.repeat(r.stars)}</div><blockquote>“${esc(L==='ms'&&r.ms?r.ms:r.en)}”</blockquote><figcaption><b>${esc(r.name)}</b> · ${esc(r.role)}</figcaption></figure>`).join(''):
+ (L==='ms'?'<div class="empty"><span class="qm">“</span><h3>Jadilah ulasan pertama kami</h3><p>Ulasan pelanggan sebenar akan dipaparkan di sini. Mulakan projek bersama kami dan beritahu kami pendapat anda.</p><a class="btn acc" href="#contact">Mulakan projek</a></div>':'<div class="empty"><span class="qm">“</span><h3>Be our first review</h3><p>Reviews from real clients will appear here. Start a project with us and tell us what you think.</p><a class="btn acc" href="#contact">Start a project</a></div>')};
+lb.addEventListener('click',()=>setTimeout(drawQuotes));drawQuotes();
+document.getElementById('fbform').addEventListener('submit',ev=>{ev.preventDefault();const n=document.getElementById('fb-name').value.trim(),m=document.getElementById('fb-msg').value.trim(),ok=document.getElementById('fb-ok').checked,er=document.getElementById('fb-err');
+ if(!n||!m){er.textContent=L==='ms'?'Sila isi nama dan maklum balas anda.':'Please fill in your name and feedback.';return}er.textContent='';
+ location.href='mailto:zuhairglobaltech@gmail.com?subject='+encodeURIComponent('Client feedback from '+n)+'&body='+encodeURIComponent(`Name and company: ${n}\nRating: ${rating}/5\nOK to show on website: ${ok?'Yes':'No'}\n\n${m}`)});
 const tlEl=document.querySelector('.tl');
 if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){tlEl.classList.add('go');io2.disconnect()}}),{threshold:.35});io2.observe(tlEl)}else tlEl.classList.add('go');
 rvEls.forEach(e=>{const sib=[...e.parentElement.children].filter(x=>x.classList.contains('rv'));const k=sib.indexOf(e);if(k>0)e.style.transitionDelay=(Math.min(k,6)*90)+'ms'});
