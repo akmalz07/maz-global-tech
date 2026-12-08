@@ -62,10 +62,29 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .svc:hover{background:#0c0c0d}
 .svc .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(160deg,#232326,#0e0e0f);border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:22px;color:#e6e6e6}
 .svc p{color:var(--soft);margin:10px 0 0;font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px;margin-top:48px;list-style:none;padding:0}
-.steps li{border-top:1px solid var(--line2);padding-top:20px}
-.steps b{display:block;font:400 26px/1.15 "Instrument Serif",Georgia,serif;color:#fff;margin-bottom:8px}
-.steps p{color:var(--soft);font-size:15px;margin:0}
+.tl{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tl li{display:grid;grid-template-rows:240px 14px 240px}
+.tl .bar{grid-row:2;display:grid;place-items:center;background:#1c1c1f}
+.tl li:nth-child(2) .bar{background:#26262a}.tl li:nth-child(3) .bar{background:#303035}.tl li:nth-child(4) .bar{background:#3d3d42;border-radius:0 7px 7px 0}.tl li:first-child .bar{border-radius:7px 0 0 7px}
+.tl .bar i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 0 18px rgba(255,255,255,.35)}
+.tl .node{display:flex;flex-direction:column;align-items:center}
+.tl .up .node{grid-row:1;justify-content:flex-end}
+.tl .down .node{grid-row:3;flex-direction:column-reverse;justify-content:flex-end}
+.tl .circ{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#3a3a3f,#141416 70%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 20px 40px rgba(0,0,0,.5)}
+.tl .stem{width:2px;height:56px;background:linear-gradient(#6e6e73,#3a3a3e)}
+.tl .txt{text-align:center;padding-inline:14px}
+.tl .up .txt{grid-row:3;padding-top:28px}
+.tl .down .txt{grid-row:1;align-self:end;padding-bottom:28px}
+.tl small{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}
+.tl b{display:block;font:400 26px/1.15 "Instrument Serif",Georgia,serif;color:#fff;margin-bottom:8px}
+.tl p{color:var(--soft);font-size:15px;margin:0}
+@media (max-width:760px){.tl{grid-template-columns:minmax(0,1fr);position:relative}
+.tl::before{content:"";position:absolute;left:35px;top:20px;bottom:20px;width:2px;background:linear-gradient(#1c1c1f,#3d3d42)}
+.tl li,.tl li.up,.tl li.down{grid-template-rows:auto;grid-template-columns:72px minmax(0,1fr);gap:16px;padding-bottom:32px;position:relative}
+.tl .bar,.tl .stem{display:none}
+.tl .up .node,.tl .down .node{grid-row:1;grid-column:1;flex-direction:column;justify-content:flex-start;align-self:start}
+.tl .circ{width:72px;height:72px}.tl .circ svg{width:30px;height:30px}
+.tl .up .txt,.tl .down .txt{grid-row:1;grid-column:2;text-align:left;padding:8px 0 0;align-self:start}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
 .founder{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:10px}
 .mono{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#2b2b2e,#0d0d0e);border:1px solid var(--line2);display:grid;place-items:center;font:400 26px "Instrument Serif",Georgia,serif}
@@ -148,11 +167,11 @@ footer a{color:var(--soft)}
   <div class="wrap">
     <h2>How we work</h2>
     <p class="intro">A simple process, with you in the loop at every step.</p>
-    <ol class="steps">
-      <li><b>Talk</b><p>We learn about your business, your customers and what you need the website or system to do.</p></li>
-      <li><b>Plan and design</b><p>We agree on the pages, features and look, then show you a design before we build.</p></li>
-      <li><b>Build</b><p>We build it to work well on phones and computers, and check it with you as it takes shape.</p></li>
-      <li><b>Launch and support</b><p>We put it live, show you how to use it, and stay on hand for updates and help.</p></li>
+    <ol class="tl">
+      <li class="up"><div class="node"><span class="circ"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="stem"></span></div><span class="bar"><i></i></span><div class="txt"><small>Step 1</small><b>Talk</b><p>We learn about your business, your customers and what you need the website or system to do.</p></div></li>
+      <li class="down"><div class="node"><span class="circ"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3v3M15 3v3M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg></span><span class="stem"></span></div><span class="bar"><i></i></span><div class="txt"><small>Step 2</small><b>Plan and design</b><p>We agree on the pages, features and look, then show you a design before we build.</p></div></li>
+      <li class="up"><div class="node"><span class="circ"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="stem"></span></div><span class="bar"><i></i></span><div class="txt"><small>Step 3</small><b>Build</b><p>We build it to work well on phones and computers, and check it with you as it takes shape.</p></div></li>
+      <li class="down"><div class="node"><span class="circ"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/></svg></span><span class="stem"></span></div><span class="bar"><i></i></span><div class="txt"><small>Step 4</small><b>Launch and support</b><p>We put it live, show you how to use it, and stay on hand for updates and help.</p></div></li>
     </ol>
   </div>
 </section>
