@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>duitly</title>
+<meta name="claude:search" content="duitly, a budget and expense tracker web app by MAZ Global Tech. You set a monthly budget and a savings goal, add expenses with a category and date, and see how much is left, spending by category as bars, a list of expenses, and AI tips on how to reach the savings goal. Green and white money app style, like a simple personal finance or spending tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f5ef);--soft:light-dark(#4a4f57,#a9bdb3);--green:#00a862;--mist:light-dark(#eafaf2,#0d2018);--line:light-dark(#dfe7e3,#1d3329);--red:light-dark(#c62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo,.big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:22px;margin-bottom:14px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header{border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--green)}
+header small{margin-left:auto;color:var(--soft);font-size:14px}
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:10px}
+.hero p{color:#eafff4;font-size:17px;max-width:46ch}
+.sum{background:#0b0b10;color:#fff;border-radius:18px;padding:22px}
+.sum .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.sum .big{font-size:clamp(34px,5vw,48px)}
+.sum .lbl{color:#a9bdb3;font-size:14px}
+.meter{height:14px;border-radius:7px;background:#1f2a25;margin:16px 0 10px;overflow:hidden}
+.meter b{display:block;height:100%;background:#ffe600;border-radius:7px;transition:width .3s}
+.meter.over b{background:#ff6b6b}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+.panel{background:var(--mist);border-radius:16px;padding:22px;margin-bottom:24px}
+form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:10px;border:0;cursor:pointer;background:#0b0b10;color:#fff}
+:root[data-theme=dark] button.main,button.main{background:var(--green);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe600;outline-offset:2px}
+.cat{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+.cat .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.cat .bar b{display:block;height:100%;border-radius:6px}
+.cat span:last-child{text-align:right;font-weight:600}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 180px}.tools select{flex:0 1 180px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:14px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+li .dot{width:14px;height:14px;border-radius:50%}
+li small{color:var(--soft);display:block;font-size:13px}
+li .amt{font-weight:600}
+li button{background:transparent;color:var(--soft);padding:0;width:44px;font-size:22px}
+li button:hover{color:var(--red)}
+.empty{color:var(--soft);padding:16px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b0b10;color:#fff;padding:10px 12px 10px 18px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9}
+#toast button{background:var(--green);min-height:38px}
+.goalbar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 6px}.goalbar b{display:block;height:100%;background:var(--green)}
+#tips li{display:block;padding:10px 0}#tips{margin-top:12px}.need{font-size:15px;color:var(--soft)}
+.note{color:var(--soft);font-size:13px;margin-top:8px}
+footer{background:#0b0b10;color:#cfd8d3;padding:22px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:800px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.cat{grid-template-columns:90px minmax(0,1fr) 80px}}
+@media(prefers-reduced-motion:reduce){.meter b{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo"><i></i>duitly</span><small>by MAZ Global Tech</small></div></header>
+
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>Where did my duit go?</h1>
+    <p>Track your spending, hit your savings goals, and stop being broke by the 20th. No cap.</p>
+  </div>
+  <div class="sum" aria-live="polite">
+    <div class="row"><span class="lbl" id="mLbl">This month</span><span class="lbl">Budget RM <span id="sBudget">0</span></span></div>
+    <div class="row" style="margin-top:6px"><span class="big" id="sLeft">RM 0</span><span id="sSpent" class="lbl"></span></div>
+    <div class="meter" id="meter"><b id="mBar" style="width:0"></b></div>
+    <span class="lbl" id="sDay"></span>
+  </div>
+</div></section>
+
+<main class="band"><div class="wrap cols">
+  <div>
+    <div class="panel">
+      <h2>Log a spend</h2>
+      <form id="add">
+        <label for="desc">What did you buy?<input id="desc" required placeholder="e.g. Nasi lemak" maxlength="60"></label>
+        <div class="two">
+          <label for="amt">Amount (RM)<input id="amt" type="number" step="0.01" min="0.01" required inputmode="decimal"></label>
+          <label for="date">Date<input id="date" type="date" required></label>
+        </div>
+        <label for="cat">Category<select id="cat"></select></label>
+        <button class="main" type="submit">Add expense</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Monthly budget</h2>
+      <form id="bud" class="two" style="align-items:end">
+        <label for="budget">Budget (RM)<input id="budget" type="number" min="0" step="1" inputmode="numeric"></label>
+        <button type="submit">Save budget</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Saving up for</h2>
+      <form id="goal" style="gap:12px">
+        <label for="gName">What are you saving for?<input id="gName" maxlength="40" placeholder="e.g. New laptop"></label>
+        <div class="two">
+          <label for="gTarget">Target (RM)<input id="gTarget" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label for="gSaved">Saved so far (RM)<input id="gSaved" type="number" min="0" step="1" inputmode="numeric"></label>
+        </div>
+        <label for="gBy">Reach it by<input id="gBy" type="date"></label>
+        <button type="submit">Save goal</button>
+      </form>
+      <div class="goalbar"><b id="gBar" style="width:0"></b></div>
+      <p class="need" id="gNeed"></p>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>AI glow-up tips</h2>
+      <p class="need" id="tipIntro">Get simple tips based on your spending and your goal.</p>
+      <div class="tools" style="margin:12px 0 0"><button class="main" id="ask" type="button">Get tips</button></div>
+      <ul id="tips"></ul>
+      <p class="note" id="tipSrc"></p>
+    </div>
+    <div class="panel">
+      <h2>Where it all went</h2>
+      <div id="cats"></div>
+    </div>
+    <div class="panel">
+      <h2>Expenses</h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search expenses" aria-label="Search expenses">
+        <select id="month" aria-label="Month"></select>
+      </div>
+      <ul id="list"></ul>
+      <p class="note" id="note"></p>
+      <div class="tools" style="margin:14px 0 0"><button class="ghost" id="csv" type="button">Copy as CSV</button><button class="ghost" id="clear" type="button">Clear sample data</button></div>
+    </div>
+  </div>
+</div></main>
+
+<div id="toast" role="status"><span id="tMsg"></span><button id="undo" type="button">Undo</button></div>
+<footer><div class="wrap"><span>© <span id="yr"></span> <a href="https://akmalz07.github.io/maz-global-tech/">MAZ Global Tech</a></span><span>Your data stays in this browser only.</span></div></footer>
+
+<script>
+{
+const CATS=[["Food","#00a862"],["Transport","#0b84d8"],["Study","#7a5af8"],["Shopping","#e0a100"],["Bills","#e5484d"],["Fun","#ff7a00"],["Other","#8a8f98"]];
+const color=c=>(CATS.find(x=>x[0]===c)||CATS[6])[1];
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ym=s=>s.slice(0,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM '+n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const KEY='maz-budget-v1';
+const t=today(),mon=ym(t),d0=n=>`${mon}-${pad(Math.max(1,Math.min(+t.slice(8),n)))}`;
+const sample={budget:800,sample:true,goal:{name:"New laptop",target:3000,saved:600,by:`${+t.slice(0,4)+1}-06-30`},items:[
+ {id:1,desc:"Nasi lemak & teh tarik",amt:8.5,cat:"Food",date:d0(1)},
+ {id:2,desc:"Touch 'n Go reload",amt:30,cat:"Transport",date:d0(2)},
+ {id:3,desc:"Notebook & pens",amt:15.9,cat:"Study",date:d0(3)},
+ {id:4,desc:"Phone bill",amt:35,cat:"Bills",date:d0(5)},
+ {id:5,desc:"Movie with friends",amt:22,cat:"Fun",date:d0(6)},
+ {id:6,desc:"Groceries",amt:46.3,cat:"Food",date:d0(8)},
+ {id:7,desc:"Grab to campus",amt:12,cat:"Transport",date:d0(9)}]};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.items))S=structuredClone(sample);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+let removed=null,tm;
+
+S.goal=S.goal||{name:'',target:0,saved:0,by:''};
+$('gName').value=S.goal.name;$('gTarget').value=S.goal.target||'';$('gSaved').value=S.goal.saved||'';$('gBy').value=S.goal.by||'';
+$('cat').innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join('');
+$('date').value=t;$('budget').value=S.budget||'';$('yr').textContent=t.slice(0,4);
+
+function months(){
+  const set=new Set([mon,...S.items.map(i=>ym(i.date))]);
+  const cur=$('month').value||mon;
+  $('month').innerHTML=[...set].sort().reverse().map(m=>{const [y,mm]=m.split('-');const name=new Date(+y,+mm-1,1).toLocaleString('en',{month:'long',year:'numeric'});return `<option value="${m}">${name}</option>`}).join('');
+  $('month').value=set.has(cur)?cur:mon;
+}
+function goalInfo(){
+  const g=S.goal,rest=Math.max(0,(+g.target||0)-(+g.saved||0));
+  let monthsLeft=0;if(g.by){const [y,m]=g.by.split('-').map(Number);monthsLeft=Math.max(1,(y-+t.slice(0,4))*12+(m-+t.slice(5,7))+1);}
+  return {rest,monthsLeft,perMonth:monthsLeft?rest/monthsLeft:0};
+}
+function stats(){
+  const inMonth=S.items.filter(i=>ym(i.date)===mon),spent=inMonth.reduce((a,i)=>a+i.amt,0);
+  const day=+t.slice(8),days=new Date(+t.slice(0,4),+t.slice(5,7),0).getDate(),proj=day?spent/day*days:spent;
+  const by=CATS.map(c=>[c[0],inMonth.filter(i=>i.cat===c[0]).reduce((a,i)=>a+i.amt,0)]).filter(c=>c[1]>0).sort((a,b)=>b[1]-a[1]);
+  return {spent,proj,by,budget:+S.budget||0};
+}
+function render(){
+  months();
+  {const g=S.goal,gi=goalInfo(),pct=g.target?Math.min(100,(+g.saved||0)/g.target*100):0;$('gBar').style.width=pct+'%';
+   $('gNeed').textContent=!g.target?'Set a target to track your goal.':gi.rest<=0?'Goal reached. Well done!':gi.monthsLeft?`${rm(gi.rest)} to go. Save about ${rm(gi.perMonth)} a month for ${gi.monthsLeft} month${gi.monthsLeft>1?'s':''}.`:`${rm(gi.rest)} to go. Add a date to see a monthly amount.`;}
+  const m=$('month').value,q=$('q').value.trim().toLowerCase();
+  const inMonth=S.items.filter(i=>ym(i.date)===m);
+  const spent=inMonth.reduce((a,i)=>a+i.amt,0),b=+S.budget||0,left=b-spent;
+  const [y,mm]=m.split('-');
+  $('mLbl').textContent=new Date(+y,+mm-1,1).toLocaleString('en',{month:'long',year:'numeric'});
+  $('sBudget').textContent=b.toLocaleString('en-MY');
+  $('sLeft').textContent=(left<0?'-':'')+rm(Math.abs(left))+(left<0?' over':' left');
+  $('sSpent').textContent=`${rm(spent)} spent`;
+  const pct=b?Math.min(100,spent/b*100):0;
+  $('mBar').style.width=pct+'%';$('meter').classList.toggle('over',left<0);
+  if(m===mon&&b){const days=new Date(+y,+mm,0).getDate(),rest=days-(+t.slice(8))+1;$('sDay').textContent=left>0?`About ${rm(left/rest)} a day for the ${rest} days left`:'You have used your whole budget this month';}else $('sDay').textContent=b?`${Math.round(spent/b*100)}% of budget used`:'Set a budget to see what is left';
+  const by=CATS.map(c=>[c[0],c[1],inMonth.filter(i=>i.cat===c[0]).reduce((a,i)=>a+i.amt,0)]).filter(c=>c[2]>0).sort((a,b)=>b[2]-a[2]);
+  const max=by[0]?by[0][2]:1;
+  $('cats').innerHTML=by.length?by.map(c=>`<div class="cat"><span>${c[0]}</span><span class="bar"><b style="width:${c[2]/max*100}%;background:${c[1]}"></b></span><span>${rm(c[2])}</span></div>`).join(''):'<p class="empty">No spending this month yet.</p>';
+  const shown=inMonth.filter(i=>!q||i.desc.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  $('list').innerHTML=shown.length?shown.map(i=>`<li><span class="dot" style="background:${color(i.cat)}"></span><span>${esc(i.desc)}<small>${esc(i.cat)} · ${new Date(i.date+'T00:00').toLocaleDateString('en-MY',{day:'numeric',month:'short'})}</small></span><span class="amt">${rm(i.amt)}</span><button type="button" data-id="${i.id}" aria-label="Delete ${esc(i.desc)}">×</button></li>`).join(''):`<li style="display:block" class="empty">${q?'No matches.':'No expenses yet. Add your first one.'}</li>`;
+  $('note').textContent=S.sample?'These are sample expenses so you can see how it works.':'';
+  $('clear').style.display=S.sample?'':'none';
+}
+function toast(msg){$('tMsg').textContent=msg;$('toast').style.display='flex';clearTimeout(tm);tm=setTimeout(()=>{$('toast').style.display='none';removed=null},5000)}
+
+$('add').addEventListener('submit',e=>{e.preventDefault();
+  const amt=Math.round(parseFloat($('amt').value)*100)/100;if(!(amt>0))return;
+  S.items.push({id:Date.now(),desc:$('desc').value.trim(),amt,cat:$('cat').value,date:$('date').value||t});
+  save();$('month').value=ym($('date').value||t);render();$('desc').value='';$('amt').value='';$('desc').focus();});
+$('bud').addEventListener('submit',e=>{e.preventDefault();S.budget=Math.max(0,+$('budget').value||0);save();render();toast('Budget saved');$('undo').style.display='none'});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const idx=S.items.findIndex(i=>i.id==b.dataset.id);if(idx<0)return;removed=S.items.splice(idx,1)[0];save();render();$('undo').style.display='';toast('Expense deleted')});
+$('undo').addEventListener('click',()=>{if(removed){S.items.push(removed);removed=null;save();render()}$('toast').style.display='none'});
+$('q').addEventListener('input',render);$('month').addEventListener('change',render);
+$('clear').addEventListener('click',()=>{S={budget:S.budget,items:[]};save();render()});
+$('csv').addEventListener('click',async()=>{const rows=[['Date','Description','Category','Amount (RM)'],...S.items.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(i=>[i.date,i.desc,i.cat,i.amt.toFixed(2)])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');try{await navigator.clipboard.writeText(rows);toast('Copied. Paste it into Excel or Sheets')}catch(e){toast('Copy was blocked here')}$('undo').style.display='none'});
+$('goal').addEventListener('submit',e=>{e.preventDefault();S.goal={name:$('gName').value.trim(),target:Math.max(0,+$('gTarget').value||0),saved:Math.max(0,+$('gSaved').value||0),by:$('gBy').value};save();render();$('tips').innerHTML='';$('tipSrc').textContent='';$('undo').style.display='none';toast('Goal saved')});
+function localTips(){
+  const st=stats(),gi=goalInfo(),out=[];const g=S.goal;
+  if(g.target&&gi.perMonth){const free=st.budget-st.proj;out.push(free>=gi.perMonth?`At this pace you will have about ${rm(free)} left this month. Move ${rm(gi.perMonth)} into savings on payday so it is not spent.`:`You need ${rm(gi.perMonth)} a month for your goal, but at this pace you only have about ${rm(Math.max(0,free))} spare. Try to cut ${rm(gi.perMonth-Math.max(0,free))} a month.`);}
+  if(st.by[0])out.push(`${st.by[0][0]} is your biggest spend (${rm(st.by[0][1])} so far). Cutting it by 20% saves about ${rm(st.by[0][1]*0.2)} this month.`);
+  if(st.by.find(c=>c[0]==='Food'))out.push('Cook or pack food a few days a week. Eating out is usually the easiest thing to cut.');
+  if(st.by.find(c=>c[0]==='Fun'||c[0]==='Shopping'))out.push('Set a small weekly limit for fun and shopping, and stop when it runs out.');
+  if(st.budget&&st.proj>st.budget)out.push(`You are on track to spend ${rm(st.proj)}, more than your ${rm(st.budget)} budget. Slow down for the rest of the month.`);
+  out.push('Add every expense, even small ones. Small things add up fast.');
+  return out.slice(0,5);
+}
+function showTips(list,src){$('tips').innerHTML='';for(const x of list){const li=document.createElement('li');li.textContent='• '+x;$('tips').appendChild(li)}$('tipSrc').textContent=src;}
+let ai=null;
+$('ask').addEventListener('click',async()=>{
+  const btn=$('ask');
+  if(!ai){showTips(localTips(),'Quick tips worked out from your numbers.');return;}
+  const st=stats(),gi=goalInfo(),g=S.goal;
+  const data={currency:'RM',today:t,monthly_budget:st.budget,spent_this_month:+st.spent.toFixed(2),projected_month_spend:+st.proj.toFixed(0),spend_by_category:Object.fromEntries(st.by.map(c=>[c[0],+c[1].toFixed(2)])),goal:{name:g.name,target:g.target,saved:g.saved,deadline:g.by,left_to_save:gi.rest,needed_per_month:+gi.perMonth.toFixed(2)}};
+  btn.disabled=true;btn.textContent='Thinking...';$('tips').innerHTML='';$('tipSrc').textContent='';
+  try{
+    const res=await ai.json(`You are a friendly money coach for a student in Malaysia. Using the data below, give 4 short, specific tips (one sentence each, simple casual English, use RM amounts from the data) on what to change to reach the savings goal on time. Say plainly if the goal looks too hard and suggest a realistic option. Reply only with JSON: {"tips":["..."]}.\n\nData: ${JSON.stringify(data)}`,{modelTier:'quick'});
+    const tips=(res&&Array.isArray(res.tips)?res.tips:[]).map(String).slice(0,6);
+    showTips(tips.length?tips:localTips(),tips.length?'Tips from Claude AI. Double-check before acting.':'Quick tips worked out from your numbers.');
+  }catch(e){showTips(localTips(),e&&e.code==='rate_limited'?'AI is busy, so here are quick tips from your numbers.':'Quick tips worked out from your numbers.')}
+  btn.disabled=false;btn.textContent='Get AI tips';
+});
+window.claude?.use?.('sample').then(x=>{if(x){ai=x;$('tipIntro').textContent='Claude AI looks at your spending and your goal and tells you what to change.';$('ask').textContent='Get AI tips';}}).catch(()=>{});
+render();
+}
+</script>
+</body>
+</html>
