@@ -1,0 +1,51 @@
+{
+ "kedai": 150,
+ "barang": 10526,
+ "tambahan_rata": 0.38,
+ "hari": 43549,
+ "minggu": 1248,
+ "ralat": {
+  "model": 0.3039,
+  "minggu_lepas": 0.3911,
+  "purata_7": 0.3254,
+  "purata_28": 0.3516
+ },
+ "pincang": {
+  "model": -0.0331,
+  "minggu_lepas": -0.0012,
+  "purata_7": -0.0081,
+  "purata_28": -0.1106
+ },
+ "cukup": {
+  "ikut_minggu_lepas": 0.6338,
+  "minggu_lepas_tambah": 0.9399,
+  "model_80": 0.7676,
+  "model_90": 0.8686,
+  "model_95": 0.9463
+ },
+ "lebihan": {
+  "ikut_minggu_lepas": 0.1247,
+  "minggu_lepas_tambah": 0.4622,
+  "model_80": 0.1968,
+  "model_90": 0.2818,
+  "model_95": 0.3843
+ },
+ "julat95": {
+  "ralat_model": [
+   0.2968,
+   0.3104
+  ],
+  "beza_purata_7": [
+   -0.0249,
+   -0.0184
+  ],
+  "cukup_90": [
+   0.8493,
+   0.8878
+  ],
+  "lebihan_model_tolak_rata": [
+   -0.1956,
+   -0.1631
+  ]
+ }
+}
